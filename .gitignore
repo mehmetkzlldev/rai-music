@@ -1,0 +1,11 @@
+# Bağımlılıklar
+node_modules/
+
+# Derleme çıktıları (kurulum dosyası 100 MB'ı aşar; GitHub Releases'e yüklenir)
+dist/
+release/
+
+# İşletim sistemi ve günlük dosyaları
+*.log
+Thumbs.db
+.DS_Store

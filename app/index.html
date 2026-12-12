@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; img-src 'self' data: https://i.ytimg.com https://*.ggpht.com https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <title>Rai Music</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="" width="28" height="28">
+        <span>Rai Music</span>
+      </div>
+      <div class="nav-btns">
+        <button id="nav-back" class="ib round" title="Geri (Alt+←)" aria-label="Geri"><span data-ic="left"></span></button>
+        <button id="nav-fwd" class="ib round" title="İleri (Alt+→)" aria-label="İleri"><span data-ic="right"></span></button>
+      </div>
+      <form id="search-form" role="search">
+        <span data-ic="search"></span>
+        <input id="search" type="search" placeholder="Şarkı, sanatçı ara ya da bağlantı yapıştır" aria-label="Ara" autocomplete="off" spellcheck="false">
+        <kbd>Ctrl K</kbd>
+      </form>
+      <div class="spacer"></div>
+      <button id="keys-btn" class="ib round" title="Klavye kısayolları (Ctrl+/)" aria-label="Klavye kısayolları"><span data-ic="keyboard"></span></button>
+      <button id="settings-btn" class="ib round" title="Ayarlar" aria-label="Ayarlar"><span data-ic="gear"></span></button>
+    </header>
+
+    <aside id="sidebar">
+      <nav class="side-nav" aria-label="Gezinme">
+        <button class="side-link" data-go="home"><span data-ic="home"></span><span class="grow">Ana sayfa</span></button>
+        <button class="side-link" data-go="browse"><span data-ic="search"></span><span class="grow">Ara</span></button>
+        <button class="side-link" data-go="liked"><span data-ic="heart"></span><span class="grow">Beğenilenler</span><span class="count" id="liked-count"></span></button>
+        <button class="side-link" data-go="stats"><span data-ic="chart"></span><span class="grow">İstatistikler</span></button>
+      </nav>
+      <div class="side-head">
+        <span>Kitaplığın</span>
+        <button id="new-pl" class="ib round" title="Yeni çalma listesi" aria-label="Yeni çalma listesi"><span data-ic="plus"></span></button>
+      </div>
+      <div id="lib-chips" class="lib-chips" role="tablist" aria-label="Kitaplık filtresi"></div>
+      <div id="pl-list"></div>
+      <button class="side-link" data-go="settings"><span data-ic="gear"></span><span class="grow">Ayarlar</span></button>
+      <button class="side-link" id="import-btn"><span data-ic="link"></span><span class="grow">Bağlantı ekle</span></button>
+    </aside>
+
+    <main id="view" tabindex="-1"></main>
+
+    <aside id="now" aria-label="Şimdi çalıyor">
+      <div class="now-head">
+        <span>Şimdi çalıyor</span>
+        <span class="now-btns">
+          <button id="video-btn" class="ib round" title="Videoyu göster" aria-label="Videoyu göster" aria-pressed="false"><span data-ic="video"></span></button>
+          <button id="expand-btn" class="ib round" title="Videoyu büyüt" aria-label="Videoyu büyüt"><span data-ic="expand"></span></button>
+        </span>
+      </div>
+      <div id="player-wrap">
+        <div id="yt-player"></div>
+        <div id="player-cover"><img id="cover-img" alt=""></div>
+        <div id="player-empty">
+          <img src="logo.svg" alt="" width="44" height="44">
+          <span>Bir şarkı seç</span>
+        </div>
+      </div>
+      <div id="now-meta" hidden>
+        <div id="now-title"></div>
+        <button id="now-sub" class="sub-link"></button>
+      </div>
+      <div class="now-head sub">
+        <div class="tabs" id="queue-tabs" role="tablist">
+          <button class="tab" role="tab" data-tab="queue">Sıra</button>
+          <button class="tab" role="tab" data-tab="history">Geçmiş</button>
+        </div>
+        <span class="now-btns">
+          <span id="queue-info"></span>
+          <button id="queue-save" class="ib round" hidden title="Sırayı çalma listesi olarak kaydet" aria-label="Sırayı çalma listesi olarak kaydet"><span data-ic="plus"></span></button>
+          <button id="queue-clear" class="btn small" hidden>Temizle</button>
+        </span>
+      </div>
+      <div id="queue"></div>
+    </aside>
+
+    <footer id="bar">
+      <div class="bar-left">
+        <img id="bar-thumb" alt="" hidden>
+        <div class="bar-meta">
+          <div id="bar-title">Bir şarkı seç</div>
+          <button id="bar-sub" class="sub-link" disabled>Rai Music</button>
+        </div>
+        <button id="bar-like" class="ib round like" hidden title="Beğen" aria-label="Beğen"><span data-ic="heart"></span></button>
+      </div>
+      <div class="bar-mid">
+        <div class="ctl">
+          <button id="btn-shuffle" class="ib round" title="Karışık çal (Ctrl+S)" aria-label="Karışık çal" aria-pressed="false"><span data-ic="shuffle"></span></button>
+          <button id="btn-prev" class="ib round" title="Önceki (Ctrl+←)" aria-label="Önceki"><span data-ic="prev"></span></button>
+          <button id="btn-play" class="play-btn" title="Çal (Boşluk)" aria-label="Çal"><span data-ic="play"></span></button>
+          <button id="btn-next" class="ib round" title="Sonraki (Ctrl+→)" aria-label="Sonraki"><span data-ic="next"></span></button>
+          <button id="btn-repeat" class="ib round" title="Tekrarla (Ctrl+R)" aria-label="Tekrarla" aria-pressed="false"><span data-ic="repeat"></span></button>
+        </div>
+        <div class="prog">
+          <span id="t-cur">0:00</span>
+          <div class="seek-wrap">
+            <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Konum" disabled>
+            <div id="ab-band" hidden></div>
+          </div>
+          <span id="t-dur">0:00</span>
+        </div>
+      </div>
+      <div class="bar-right">
+        <button id="ab-btn" class="ib round ab" title="A-B tekrar: bir bölümü döndür (Ctrl+B)" aria-label="A-B tekrar">A-B</button>
+        <button id="audio-btn" class="ib round" title="Ses ayarları (ekolayzır)" aria-label="Ses ayarları"><span data-ic="eq"></span></button>
+        <button id="sleep-btn" class="ib round" title="Uyku zamanlayıcısı" aria-label="Uyku zamanlayıcısı" aria-haspopup="menu"><span data-ic="moon"></span></button>
+        <button id="btn-mute" class="ib round" title="Sesi kapat" aria-label="Sesi kapat"><span data-ic="volume"></span></button>
+        <input id="volume" type="range" min="0" max="100" value="80" aria-label="Ses düzeyi">
+        <button id="mini-btn" class="ib round" title="Mini oynatıcı" aria-label="Mini oynatıcı" aria-pressed="false"><span data-ic="mini"></span></button>
+        <button id="full-btn" class="ib round" title="Tam ekran (F11)" aria-label="Tam ekran" aria-pressed="false"><span data-ic="expand"></span></button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="aux-player" aria-hidden="true"></div>
+  <div id="menu" class="menu" role="menu" hidden></div>
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

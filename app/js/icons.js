@@ -1,0 +1,52 @@
+// 24x24 çizgi ikonlar. Yalnızca bu dosyadaki sabit SVG parçaları innerHTML ile basılır.
+const F = 'fill="currentColor" stroke="none"';
+
+const PATHS = {
+  home: '<path d="M3.5 10.5 12 3.5l8.500 7V20a1 1 0 0 1-1 1h-4.500v-6h-6v6H4.500a1 1 0 0 1-1-1z"/>',
+  search: '<circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/>',
+  heart: '<path d="M12 20.300S4.500 15.800 4.500 10.200A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 7.500 2.600c0 5.600-7.500 10.100-7.500 10.100z"/>',
+  heartFill: `<path ${F} d="M12 20.300S4.500 15.800 4.500 10.200A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 7.500 2.600c0 5.600-7.500 10.100-7.500 10.100z"/>`,
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>',
+  left: '<path d="m14.500 6-6 6 6 6"/>',
+  right: '<path d="m9.500 6 6 6-6 6"/>',
+  play: `<path ${F} d="M8 5.200v13.600a.6.6 0 0 0 .9.500l11.300-6.800a.6.6 0 0 0 0-1L8.900 4.700a.6.6 0 0 0-.9.500z"/>`,
+  pause: `<rect ${F} x="6.500" y="5" width="4" height="14" rx="1"/><rect ${F} x="13.500" y="5" width="4" height="14" rx="1"/>`,
+  next: `<path ${F} d="M5 5.700v12.600a.6.6 0 0 0 .9.500L15.500 12 5.900 5.200a.6.6 0 0 0-.9.500z"/><path d="M18.500 5v14"/>`,
+  prev: `<path ${F} d="M19 5.700v12.600a.6.6 0 0 1-.9.500L8.500 12l9.600-6.800a.6.6 0 0 1 .9.500z"/><path d="M5.500 5v14"/>`,
+  shuffle: '<path d="M3 7h3.200c1.700 0 3.200.9 4 2.400l3.600 5.200c.8 1.500 2.300 2.400 4 2.400H21"/><path d="M3 17h3.200c1.300 0 2.500-.5 3.300-1.400M21 7h-3.200c-1.300 0-2.500.5-3.300 1.400"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/>',
+  repeat: '<path d="m17 3 3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="m7 21-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/>',
+  repeatOne: '<path d="m17 3 3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="m7 21-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/><path d="M11.200 10.800 12.500 10v4.500"/>',
+  volume: '<path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/>',
+  volumeLow: '<path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/>',
+  mute: '<path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>',
+  settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  more: `<circle ${F} cx="5.500" cy="12" r="1.600"/><circle ${F} cx="12" cy="12" r="1.600"/><circle ${F} cx="18.500" cy="12" r="1.600"/>`,
+  queue: '<path d="M4 6h16M4 11h10M4 16h8"/><path d="M16 13.500v6l5-3z"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+  expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+  collapse: '<path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>',
+  video: '<rect x="3.500" y="6.500" width="12" height="11" rx="2"/><path d="m15.500 10.800 5-3v8.400l-5-3z"/>',
+  eq: '<path d="M6 4v5.500M6 14.500V20M12 4v2.500M12 11.500V20M18 4v8.500M18 17.500V20"/><circle cx="6" cy="12" r="2.200"/><circle cx="12" cy="9" r="2.200"/><circle cx="18" cy="15" r="2.200"/>',
+  gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v2.600M12 18.600v2.600M2.800 12h2.600M18.600 12h2.600M5.500 5.500l1.850 1.850M16.650 16.650l1.850 1.850M5.500 18.500l1.850-1.850M16.650 7.350l1.850-1.850"/><circle cx="12" cy="12" r="6.600"/>',
+  chart:'<path d="M5 20v-8M12 20V5M19 20v-11"/>',
+  block: '<circle cx="12" cy="12" r="8.500"/><path d="m6 6 12 12"/>',
+  check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  moon: '<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>',
+  mini: `<rect x="3" y="5" width="18" height="14" rx="2"/><rect ${F} x="12" y="12" width="7" height="5" rx="1"/>`,
+  user: '<circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500c1-3.500 4-5 7-5s6 1.500 7 5"/>',
+  pin: '<path d="M9 4h6l-1 5.500 3 3.500H7l3-3.500zM12 13v7"/>',
+  radio: '<circle cx="12" cy="12" r="2"/><path d="M7.500 7.500a6.400 6.400 0 0 0 0 9M16.500 7.500a6.400 6.400 0 0 1 0 9M4.500 4.500a10.600 10.600 0 0 0 0 15M19.500 4.500a10.600 10.600 0 0 1 0 15"/>',
+  clock: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+  copy: '<rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 5.500v-1a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1"/>',
+  keyboard: '<rect x="3" y="6.500" width="18" height="11" rx="2"/><path d="M7 10.500h.01M10.500 10.500h.01M14 10.500h.01M17 10.500h.01M8 14h8"/>',
+  trash: '<path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l.8 12a1 1 0 0 0 1 1h7.400a1 1 0 0 0 1-1l.8-12"/>',
+  external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  note: '<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/>',
+  pencil: '<path d="m4 20 1-4L16.500 4.500a1.700 1.700 0 0 1 2.400 0l.6.6a1.700 1.700 0 0 1 0 2.400L8 19z"/>',
+};
+
+export function icon(name) {
+  return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PATHS[name] || ''}</svg>`;
+}
